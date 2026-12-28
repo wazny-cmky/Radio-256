@@ -17,6 +17,15 @@
       "audio": "music/come-as-you-are-cover.mp3",
       "type": "audio",
       "cover": ""
+    },
+    {
+      "id": "lithium-cover",
+      "title": "Lithium",
+      "artist": "Nirvana",
+      "album": "Nevermind",
+      "audio": "music/lithium-cover.mp3",
+      "type": "audio",
+      "cover": ""
     }
   ]
 }
