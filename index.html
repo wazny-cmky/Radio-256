@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>RADIO 256 — Your Music. Your World.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#">
+      <span class="brand-mark">256</span>
+      <span>RADIO <b>256</b></span>
+    </a>
+
+    <div class="side-label">MENU</div>
+    <button class="nav-item active" data-page="home"><span>⌂</span> Odkrywaj</button>
+    <button class="nav-item" data-page="search"><span>⌕</span> Szukaj</button>
+    <button class="nav-item" data-page="library"><span>▤</span> Twoja biblioteka</button>
+
+    <div class="side-label section-label">TWOJA MUZYKA</div>
+    <button class="nav-item" data-page="upload"><span>＋</span> Dodaj muzykę</button>
+    <button class="nav-item" data-page="albums"><span>▣</span> Twoje albumy</button>
+    <button class="nav-item" data-page="playlists"><span>♡</span> Ulubione</button>
+
+    <div class="sidebar-bottom">
+      <div class="account-card">
+        <div class="avatar">256</div>
+        <div class="account-info">
+          <b id="sidebarUser">Gość</b>
+          <small id="sidebarRole">Słuchacz</small>
+        </div>
+        <button class="tiny-button" id="loginOpen" title="Konto">↗</button>
+      </div>
+      <button class="nav-item admin-link" data-page="admin"><span>⚙</span> Panel admina</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="history-buttons">
+        <button class="circle-button" id="backBtn">‹</button>
+        <button class="circle-button" id="forwardBtn">›</button>
+      </div>
+      <div class="top-search">
+        <span>⌕</span>
+        <input id="globalSearch" placeholder="Szukaj utworów, albumów i artystów...">
+      </div>
+      <div class="top-actions">
+        <select id="languageSelect" aria-label="Language">
+          <option value="pl">🇵🇱 PL</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="it">🇮🇹 IT</option>
+          <option value="uk">🇺🇦 UK</option>
+          <option value="ru">🇷🇺 RU</option>
+        </select>
+        <button class="outline-button" id="registerOpen">Załóż konto</button>
+        <button class="orange-button" id="loginTop">Zaloguj</button>
+      </div>
+    </header>
+
+    <section class="page active-page" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span> INDEPENDENT MUSIC PLATFORM</span>
+          <h1>YOUR MUSIC.<br><span>YOUR WORLD.</span></h1>
+          <p>Odkrywaj niezależnych artystów. Publikuj własną muzykę. Twórz albumy. Znajdź swój dźwięk.</p>
+          <div class="hero-buttons">
+            <button class="orange-button large" data-goto="search">Odkrywaj muzykę <span>→</span></button>
+            <button class="outline-button large" data-goto="upload">Dodaj swój utwór</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-disc"></div>
+          <div class="hero-sticker">R<br>256</div>
+          <div class="hero-caption">SOUND<br>WITHOUT<br>LIMITS.</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">RADIO 256 SELECTION</span><h2>Odkrywaj muzykę</h2></div>
+        <button class="text-button" data-goto="search">Zobacz wszystko →</button>
+      </div>
+      <div class="music-grid" id="featuredGrid">
+        <article class="music-card">
+          <div class="cover cover-one"><span>NO<br>FILTER</span></div>
+          <b>NO FILTER</b><small>Independent selection</small>
+        </article>
+        <article class="music-card">
+          <div class="cover cover-two"><span>AFTER<br>HOURS</span></div>
+          <b>AFTER HOURS</b><small>Night collection</small>
+        </article>
+        <article class="music-card">
+          <div class="cover cover-three"><span>LOUD<br>SOUL</span></div>
+          <b>LOUD SOUL</b><small>Alternative sounds</small>
+        </article>
+        <article class="music-card">
+          <div class="cover cover-four"><span>NEW<br>WAVE</span></div>
+          <b>NEW WAVE</b><small>Fresh discoveries</small>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">COMMUNITY</span><h2>Ostatnio dodane</h2></div>
+      </div>
+      <div class="track-list" id="homeTracks">
+        <div class="empty-state">Nie ma jeszcze utworów. Dodaj pierwszy plik MP3!</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-search">
+      <div class="page-heading"><span class="eyebrow">DISCOVER</span><h1>Znajdź swój dźwięk.</h1><p>Szukaj muzyki dodanej do Radio 256.</p></div>
+      <div class="search-large"><span>⌕</span><input id="pageSearch" placeholder="Wpisz tytuł, wykonawcę lub album..."></div>
+      <div class="section-heading"><h2>Wyniki</h2></div>
+      <div class="track-list" id="searchResults"><div class="empty-state">Wpisz coś w wyszukiwarkę.</div></div>
+    </section>
+
+    <section class="page" id="page-library">
+      <div class="page-heading"><span class="eyebrow">YOUR SPACE</span><h1>Twoja biblioteka</h1><p>Muzyka, którą dodajesz i odkrywasz.</p></div>
+      <div class="track-list" id="libraryTracks"><div class="empty-state">Twoja biblioteka jest jeszcze pusta.</div></div>
+    </section>
+
+    <section class="page" id="page-upload">
+      <div class="page-heading"><span class="eyebrow">CREATOR STUDIO</span><h1>Dodaj swoją muzykę.</h1><p>Podziel się własną twórczością z innymi słuchaczami.</p></div>
+      <div class="upload-layout">
+        <div class="upload-panel">
+          <div class="upload-icon">↑</div>
+          <h2>Prześlij utwór</h2>
+          <p>Wybierz plik MP3 z komputera.</p>
+          <label class="file-drop" for="audioFile">
+            <span>＋</span><b>Wybierz plik audio</b><small>MP3, WAV, OGG</small>
+          </label>
+          <input type="file" id="audioFile" accept="audio/mpeg,audio/wav,audio/ogg,audio/*" hidden>
+          <div class="file-name" id="selectedFile">Nie wybrano pliku</div>
+          <label class="field-label">Tytuł utworu</label>
+          <input class="form-input" id="trackTitle" placeholder="Np. Moja piosenka">
+          <label class="field-label">Wykonawca</label>
+          <input class="form-input" id="trackArtist" placeholder="Twoja nazwa artystyczna">
+          <label class="field-label">Album (opcjonalnie)</label>
+          <input class="form-input" id="trackAlbum" placeholder="Nazwa albumu">
+          <button class="orange-button full-button" id="publishTrack">Dodaj do lokalnego odtwarzacza</button>
+          <p class="form-note">W tej wersji utwór jest dostępny tylko w tej przeglądarce. Publiczne publikowanie włączymy po podłączeniu serwera.</p>
+        </div>
+        <div class="upload-info">
+          <span class="eyebrow">FOR ARTISTS</span>
+          <h2>Twoja muzyka zasługuje na odbiorców.</h2>
+          <p>Radio 256 powstaje z myślą o niezależnych artystach. W przyszłości stworzysz tutaj własny profil, opublikujesz single, EP-ki i całe albumy.</p>
+          <div class="info-line"><span>01</span> Własne utwory</div>
+          <div class="info-line"><span>02</span> Albumy i EP</div>
+          <div class="info-line"><span>03</span> Profil artysty</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-albums">
+      <div class="page-heading"><span class="eyebrow">YOUR RELEASES</span><h1>Twoje albumy</h1><p>Twórz wydawnictwa i porządkuj swoje utwory.</p></div>
+      <div class="upload-panel album-panel">
+        <h2>Utwórz album</h2>
+        <label class="field-label">Nazwa albumu</label>
+        <input class="form-input" id="albumTitle" placeholder="Nazwa albumu">
+        <label class="field-label">Nazwa wykonawcy</label>
+        <input class="form-input" id="albumArtist" placeholder="Nazwa artysty">
+        <label class="field-label">Opis</label>
+        <textarea class="form-input" id="albumDescription" placeholder="Opowiedz o albumie..."></textarea>
+        <button class="orange-button full-button" id="createAlbum">Utwórz album</button>
+      </div>
+      <div class="section-heading"><h2>Twoje wydawnictwa</h2></div>
+      <div class="music-grid" id="albumGrid"><div class="empty-state">Nie utworzono jeszcze albumów.</div></div>
+    </section>
+
+    <section class="page" id="page-playlists">
+      <div class="page-heading"><span class="eyebrow">SAVED MUSIC</span><h1>Ulubione utwory</h1></div>
+      <div class="track-list" id="favoriteTracks"><div class="empty-state">Kliknij serce przy utworze, aby dodać go do ulubionych.</div></div>
+    </section>
+
+    <section class="page" id="page-admin">
+      <div class="page-heading"><span class="eyebrow">CONTROL ROOM</span><h1>Panel administratora</h1><p>Panel demonstracyjny. Uprawnienia administratora podłączymy przez bezpieczny backend.</p></div>
+      <div class="admin-stats">
+        <div class="stat-card"><small>Utwory w tej sesji</small><b id="adminTrackCount">0</b></div>
+        <div class="stat-card"><small>Albumy w tej sesji</small><b id="adminAlbumCount">0</b></div>
+        <div class="stat-card"><small>Tryb</small><b>DEMO</b></div>
+      </div>
+      <div class="section-heading"><h2>Zarządzanie utworami</h2></div>
+      <div class="track-list" id="adminTracks"><div class="empty-state">Brak utworów.</div></div>
+    </section>
+  </main>
+
+  <aside class="ai-panel" id="aiPanel">
+    <div class="ai-header">
+      <div class="ai-logo">✳</div>
+      <div><b>RADIO 256 AI</b><small>Asystent platformy</small></div>
+      <button id="closeAI" class="tiny-button">×</button>
+    </div>
+    <div class="ai-status"><span class="live-dot"></span> Asystent pomocy</div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-message bot-message">Cześć! Jestem asystentem Radio 256. Mogę wyjaśnić, jak dodać muzykę, stworzyć album lub korzystać z platformy. W czym pomóc?</div>
+    </div>
+    <div class="ai-suggestions">
+      <button data-question="Jak dodać muzykę?">Jak dodać muzykę?</button>
+      <button data-question="Jak stworzyć album?">Jak stworzyć album?</button>
+      <button data-question="Jak działa profil artysty?">Profil artysty</button>
+    </div>
+    <form id="aiForm" class="ai-input-wrap">
+      <input id="aiInput" placeholder="Napisz wiadomość..." autocomplete="off">
+      <button type="submit">➤</button>
+    </form>
+    <small class="ai-disclaimer">Wersja demonstracyjna — odpowiedzi są wbudowane.</small>
+  </aside>
+  <button class="ai-fab" id="openAI"><span>✳</span> RADIO 256 AI</button>
+
+  <footer class="player">
+    <div class="now-playing">
+      <div class="mini-cover" id="playerCover">256</div>
+      <div class="now-info"><b id="playerTitle">Wybierz utwór</b><small id="playerArtist">RADIO 256</small></div>
+      <button class="heart-button" id="playerLike">♡</button>
+    </div>
+    <div class="player-center">
+      <div class="player-controls">
+        <button id="shuffleBtn" title="Losowo">⤨</button>
+        <button id="prevBtn" title="Poprzedni">|‹</button>
+        <button class="play-button" id="playBtn" title="Odtwarzaj">▶</button>
+        <button id="nextBtn" title="Następny">›|</button>
+        <button id="repeatBtn" title="Powtarzaj">↻</button>
+      </div>
+      <div class="progress-row">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="progress" min="0" max="100" value="0">
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="player-extra"><span>🔊</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="accountModal">
+  <div class="modal">
+    <button class="modal-close" data-close="accountModal">×</button>
+    <span class="eyebrow">RADIO 256 ACCOUNT</span>
+    <h2 id="accountModalTitle">Witaj w Radio 256</h2>
+    <p>System kont zostanie aktywowany po podłączeniu Supabase.</p>
+    <label class="field-label">Adres e-mail</label>
+    <input class="form-input" type="email" placeholder="twoj@email.com" disabled>
+    <label class="field-label">Hasło</label>
+    <input class="form-input" type="password" placeholder="Hasło" disabled>
+    <button class="orange-button full-button" disabled>Wkrótce dostępne</button>
+    <small class="form-note">Nie wpisuj tutaj prawdziwego hasła. Rejestrację uruchomimy po skonfigurowaniu bezpiecznego logowania.</small>
+  </div>
+</div>
+
+<audio id="audioPlayer"></audio>
+<script src="script.js"></script>
+</body>
+</html>
