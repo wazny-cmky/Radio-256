@@ -1,5 +1,6 @@
 
 const audio = document.getElementById("audioPlayer");
+const video = document.getElementById("videoPlayer");
 
 const elements = {
   home: document.getElementById("homeTracks"),
@@ -24,6 +25,7 @@ let tracks = [];
 let currentTrackIndex = -1;
 let favorites = JSON.parse(localStorage.getItem("radio256-favorites") || "[]");
 let currentView = "home";
+let activeMedia = audio;
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
@@ -69,12 +71,14 @@ function makeCover(track, className = "track-cover") {
     img.src = track.cover;
     img.alt = `Okładka: ${safeText(track.album || track.title)}`;
     img.loading = "lazy";
+
     img.onerror = () => {
       const fallback = document.createElement("div");
       fallback.className = `${className} track-cover-placeholder`;
       fallback.textContent = "256";
       img.replaceWith(fallback);
     };
+
     return img;
   }
 
@@ -96,7 +100,7 @@ function renderTrackList(container, list) {
     } else if (container === elements.search) {
       empty.innerHTML = "<strong>Nic tu nie znaleziono.</strong> Spróbuj wpisać inny tytuł lub nazwę artysty.";
     } else {
-      empty.innerHTML = "<strong>Katalog czeka na muzykę.</strong> Dodaj pliki MP3 do folderu music i wpisz je do tracks.json.";
+      empty.innerHTML = "<strong>Katalog czeka na muzykę.</strong> Dodaj pliki do folderu music i wpisz je do tracks.json.";
     }
 
     container.appendChild(empty);
@@ -130,7 +134,7 @@ function renderTrackList(container, list) {
 
     const duration = document.createElement("span");
     duration.className = "track-duration";
-    duration.textContent = track.duration || "—";
+    duration.textContent = track.duration || (track.type === "video" ? "VIDEO" : "—");
 
     const play = document.createElement("button");
     play.className = "track-play";
@@ -152,10 +156,12 @@ function renderTrackList(container, list) {
 }
 
 function renderAll() {
-  elements.count.textContent = `${tracks.length} ${tracks.length === 1 ? "UTWÓR" : "UTWORÓW"}`;
+  elements.count.textContent =
+    `${tracks.length} ${tracks.length === 1 ? "UTWÓR" : "UTWORÓW"}`;
 
   renderTrackList(elements.home, tracks);
   renderTrackList(elements.library, tracks);
+
   renderTrackList(
     elements.favorites,
     tracks.filter(track => isFavorite(track.id))
@@ -214,15 +220,37 @@ function updatePlayerFavorite() {
   elements.favorite.textContent = active ? "♥" : "♡";
 }
 
+function isVideoTrack(track) {
+  return track.type === "video" ||
+    /\.mp4($|\?)/i.test(track.audio || "");
+}
+
 function playTrackById(id) {
   const index = getTrackIndex(id);
   if (index < 0) return;
 
   currentTrackIndex = index;
   const track = tracks[index];
+  const isVideo = isVideoTrack(track);
 
-  audio.src = track.audio;
+  // Zatrzymaj poprzedni odtwarzacz.
+  audio.pause();
+  video.pause();
+
+  // Wybierz właściwy odtwarzacz.
+  activeMedia = isVideo ? video : audio;
+
+  video.hidden = !isVideo;
+
+  // Usuń poprzednie źródło z obu elementów.
+  audio.removeAttribute("src");
+  video.removeAttribute("src");
   audio.load();
+  video.load();
+
+  activeMedia.src = track.audio;
+  activeMedia.volume = Number(elements.volume.value);
+  activeMedia.load();
 
   elements.title.textContent = safeText(track.title);
   elements.artist.textContent = safeText(track.artist || "Nieznany artysta");
@@ -230,14 +258,18 @@ function playTrackById(id) {
   elements.cover.replaceWith(makeCover(track, "now-cover"));
   elements.cover = document.querySelector(".now-cover");
 
+  elements.current.textContent = "0:00";
+  elements.total.textContent = "0:00";
+  elements.seek.value = 0;
+
   updatePlayerFavorite();
 
-  audio.play().then(() => {
+  activeMedia.play().then(() => {
     elements.play.textContent = "Ⅱ";
   }).catch(error => {
-    console.error("Nie udało się odtworzyć utworu:", error);
+    console.error("Nie udało się odtworzyć pliku:", error);
     elements.play.textContent = "▶";
-    alert("Nie udało się odtworzyć pliku. Sprawdź ścieżkę do MP3 w tracks.json.");
+    alert("Nie udało się odtworzyć pliku. Sprawdź ścieżkę i format pliku.");
   });
 }
 
@@ -247,10 +279,10 @@ function togglePlayback() {
     return;
   }
 
-  if (audio.paused) {
-    audio.play().catch(error => console.error(error));
+  if (activeMedia.paused) {
+    activeMedia.play().catch(error => console.error(error));
   } else {
-    audio.pause();
+    activeMedia.pause();
   }
 }
 
@@ -267,8 +299,8 @@ function playNext() {
 function playPrevious() {
   if (!tracks.length) return;
 
-  if (audio.currentTime > 3) {
-    audio.currentTime = 0;
+  if (activeMedia.currentTime > 3) {
+    activeMedia.currentTime = 0;
     return;
   }
 
@@ -296,9 +328,7 @@ async function loadTracks() {
     }
 
     tracks = data.tracks.filter(track =>
-      track.id &&
-      track.title &&
-      track.audio
+      track.id && track.title && track.audio
     );
 
     renderAll();
@@ -308,7 +338,7 @@ async function loadTracks() {
     elements.home.innerHTML = `
       <div class="empty-state">
         <strong>Nie udało się wczytać katalogu.</strong>
-        Sprawdź, czy plik tracks.json znajduje się obok index.html.
+        Sprawdź, czy tracks.json znajduje się obok index.html.
       </div>`;
 
     elements.library.innerHTML = elements.home.innerHTML;
@@ -333,7 +363,7 @@ elements.clearSearch.addEventListener("click", () => {
   elements.searchInput.focus();
 });
 
-/* Odtwarzacz */
+/* Przyciski odtwarzacza */
 elements.play.addEventListener("click", togglePlayback);
 document.getElementById("nextBtn").addEventListener("click", playNext);
 document.getElementById("previousBtn").addEventListener("click", playPrevious);
@@ -343,42 +373,62 @@ elements.favorite.addEventListener("click", () => {
   toggleFavorite(tracks[currentTrackIndex].id);
 });
 
+/* Głośność */
 elements.volume.addEventListener("input", () => {
   audio.volume = Number(elements.volume.value);
+  video.volume = Number(elements.volume.value);
 });
 
 audio.volume = Number(elements.volume.value);
+video.volume = Number(elements.volume.value);
 
-audio.addEventListener("play", () => {
-  elements.play.textContent = "Ⅱ";
+/* Wspólna obsługa MP3 i MP4 */
+[ audio, video ].forEach(media => {
+  media.addEventListener("play", () => {
+    if (media === activeMedia) {
+      elements.play.textContent = "Ⅱ";
+    }
+  });
+
+  media.addEventListener("pause", () => {
+    if (media === activeMedia) {
+      elements.play.textContent = "▶";
+    }
+  });
+
+  media.addEventListener("loadedmetadata", () => {
+    if (media === activeMedia) {
+      elements.total.textContent = formatTime(media.duration);
+    }
+  });
+
+  media.addEventListener("timeupdate", () => {
+    if (media !== activeMedia) return;
+
+    elements.current.textContent = formatTime(media.currentTime);
+
+    if (Number.isFinite(media.duration) && media.duration > 0) {
+      elements.seek.value = (media.currentTime / media.duration) * 100;
+    }
+  });
+
+  media.addEventListener("ended", () => {
+    if (media === activeMedia) playNext();
+  });
+
+  media.addEventListener("error", () => {
+    if (media === activeMedia) {
+      console.error("Błąd odtwarzania pliku:", media.src);
+    }
+  });
 });
 
-audio.addEventListener("pause", () => {
-  elements.play.textContent = "▶";
-});
-
-audio.addEventListener("loadedmetadata", () => {
-  elements.total.textContent = formatTime(audio.duration);
-});
-
-audio.addEventListener("timeupdate", () => {
-  elements.current.textContent = formatTime(audio.currentTime);
-
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    elements.seek.value = (audio.currentTime / audio.duration) * 100;
-  }
-});
-
+/* Przewijanie utworu lub teledysku */
 elements.seek.addEventListener("input", () => {
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    audio.currentTime = (Number(elements.seek.value) / 100) * audio.duration;
+  if (Number.isFinite(activeMedia.duration) && activeMedia.duration > 0) {
+    activeMedia.currentTime =
+      (Number(elements.seek.value) / 100) * activeMedia.duration;
   }
-});
-
-audio.addEventListener("ended", playNext);
-
-audio.addEventListener("error", () => {
-  console.error("Błąd odtwarzania pliku:", audio.src);
 });
 
 /* Start */
