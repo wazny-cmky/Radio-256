@@ -6,13 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101010">
   <title>RADIO 256 — Your Music. Your World.</title>
+
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
   <div class="app">
+
     <aside class="sidebar">
       <a class="brand" href="#" aria-label="Radio 256 — strona główna">
         <span class="brand-mark">256</span>
@@ -20,6 +23,7 @@
       </a>
 
       <div class="side-label">MENU</div>
+
       <nav class="navigation">
         <button class="nav-link active" data-view="home"><span>⌂</span> Odkrywaj</button>
         <button class="nav-link" data-view="search"><span>⌕</span> Szukaj</button>
@@ -35,11 +39,13 @@
     </aside>
 
     <main class="main">
+
       <header class="topbar">
         <div class="topbar-arrows">
           <button class="circle-btn" id="backBtn" aria-label="Wstecz">‹</button>
           <button class="circle-btn" id="forwardBtn" aria-label="Dalej">›</button>
         </div>
+
         <div class="topbar-right">
           <span class="public-label"><i></i> PUBLIC</span>
           <a class="contact-link" href="mailto:kontaktradio256@gmail.com">Kontakt</a>
@@ -47,13 +53,17 @@
       </header>
 
       <section class="view active" id="homeView">
+
         <div class="hero">
           <div class="hero-content">
             <div class="eyebrow"><span></span> YOUR MUSIC. YOUR WORLD.</div>
             <h1>MUZYKA NIE<br>MA <em>GRANIC.</em></h1>
             <p>Odkrywaj niezależnych artystów. Słuchaj na własnych zasadach.</p>
-            <button class="primary-btn" id="exploreBtn">ODKRYWAJ MUZYKĘ <span>↗</span></button>
+            <button class="primary-btn" id="exploreBtn">
+              ODKRYWAJ MUZYKĘ <span>↗</span>
+            </button>
           </div>
+
           <div class="hero-stamp">R<br>2<br>5<br>6</div>
           <div class="hero-bottom">INDEPENDENT SOUND / EST. 2026</div>
         </div>
@@ -65,6 +75,7 @@
           </div>
           <span class="section-count" id="trackCount">0 UTWORÓW</span>
         </div>
+
         <div class="track-list" id="homeTracks"></div>
       </section>
 
@@ -73,11 +84,18 @@
           <div class="eyebrow">ODKRYJ COŚ NOWEGO</div>
           <h1>Szukaj<span>.</span></h1>
         </div>
+
         <div class="search-box">
           <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="Wpisz tytuł, artystę lub album..." autocomplete="off">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Wpisz tytuł, artystę lub album..."
+            autocomplete="off"
+          >
           <button id="clearSearch" aria-label="Wyczyść wyszukiwanie">×</button>
         </div>
+
         <div class="track-list" id="searchTracks"></div>
       </section>
 
@@ -86,7 +104,11 @@
           <div class="eyebrow">TWOJA MUZYKA</div>
           <h1>Biblioteka<span>.</span></h1>
         </div>
-        <p class="page-description">Wszystkie utwory dostępne w katalogu Radio 256.</p>
+
+        <p class="page-description">
+          Wszystkie utwory dostępne w katalogu Radio 256.
+        </p>
+
         <div class="track-list" id="libraryTracks"></div>
       </section>
 
@@ -95,7 +117,11 @@
           <div class="eyebrow">ZAPISANE PRZEZ CIEBIE</div>
           <h1>Ulubione<span>.</span></h1>
         </div>
-        <p class="page-description">Twoje ulubione utwory zapisane w tej przeglądarce.</p>
+
+        <p class="page-description">
+          Twoje ulubione utwory zapisane w tej przeglądarce.
+        </p>
+
         <div class="track-list" id="favoriteTracks"></div>
       </section>
 
@@ -103,17 +129,34 @@
         <span>© 2026 RADIO 256</span>
         <span>YOUR MUSIC. YOUR WORLD.</span>
       </footer>
+
     </main>
   </div>
 
+  <!-- ODTWARZACZ WIDEO -->
+  <div class="video-player-container" id="videoPlayerContainer" hidden>
+    <video
+      id="videoPlayer"
+      controls
+      playsinline
+      preload="metadata"
+    ></video>
+  </div>
+
+  <!-- DOLNY ODTWARZACZ -->
   <section class="player" aria-label="Odtwarzacz muzyki">
+
     <div class="now-playing">
       <div class="now-cover" id="playerCover">256</div>
+
       <div class="now-info">
         <strong id="playerTitle">Nie odtwarzasz muzyki</strong>
         <span id="playerArtist">Wybierz utwór z katalogu</span>
       </div>
-      <button class="heart-btn" id="playerFavorite" aria-label="Dodaj do ulubionych">♡</button>
+
+      <button class="heart-btn" id="playerFavorite" aria-label="Dodaj do ulubionych">
+        ♡
+      </button>
     </div>
 
     <div class="player-center">
@@ -122,20 +165,39 @@
         <button class="play-btn" id="playBtn" aria-label="Odtwórz">▶</button>
         <button class="control-btn" id="nextBtn" aria-label="Następny utwór">›|</button>
       </div>
+
       <div class="timeline">
         <span id="currentTime">0:00</span>
-        <input type="range" id="seekBar" min="0" max="100" value="0" aria-label="Pozycja utworu">
+        <input
+          type="range"
+          id="seekBar"
+          min="0"
+          max="100"
+          value="0"
+          aria-label="Pozycja utworu"
+        >
         <span id="totalTime">0:00</span>
       </div>
     </div>
 
     <div class="player-volume">
       <span>♫</span>
-      <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.8" aria-label="Głośność">
+      <input
+        type="range"
+        id="volumeBar"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.8"
+        aria-label="Głośność"
+      >
     </div>
+
   </section>
 
+  <!-- AUDIO -->
   <audio id="audioPlayer" preload="metadata"></audio>
+
   <script src="script.js"></script>
 </body>
 </html>
