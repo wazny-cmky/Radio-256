@@ -550,3 +550,44 @@ button { color: inherit; }
   .timeline span { font-size: 8px; }
   .footer { font-size: 8px; }
 }
+
+/* =================================
+   RADIO 256 — VIDEO PLAYER
+================================= */
+
+.video-player-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.video-player-container[hidden] {
+  display: none !important;
+}
+
+#videoPlayer {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid #292929;
+  border-radius: 14px;
+}
+
+/* Ekrany mobilne */
+
+@media (max-width: 700px) {
+  .video-player-container {
+    padding: 0 12px;
+    margin: 16px auto;
+  }
+
+  #videoPlayer {
+    max-height: 300px;
+    border-radius: 10px;
+  }
+}
