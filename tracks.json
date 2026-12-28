@@ -12,3 +12,12 @@
     }
   ]
 }
+{
+  "id": "come-as-you-are-cover",
+  "title": "Come As You Are ",
+  "artist": "Nirvana",
+  "album": "Nevermind",
+  "audio": "music/come-as-you-are-cover.mp3",
+  "type": "audio",
+  "cover": ""
+}
