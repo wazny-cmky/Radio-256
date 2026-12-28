@@ -1,3 +1,12 @@
 {
   "tracks": []
 }
+{
+  "id": "minuteof-s01",
+  "title": "Minute of Silence",
+  "artist": "Crave",
+  "album": "NEVER LOSE YOUR MIND",
+  "audio": "music/MinuteofS01.mp4",
+  "type": "video",
+  "cover": "covers/minuta-ciszy.jpg"
+}
